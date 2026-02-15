@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adamantem Capital — Agentic Due Diligence System</title>
+<style>
+:root {
+  --navy-900: #0a1628;
+  --navy-800: #0f2140;
+  --navy-700: #152d54;
+  --navy-600: #1a3a6a;
+  --navy-500: #234e8e;
+  --navy-300: #6b9dd4;
+  --navy-200: #a3c4e8;
+  --navy-100: #dae8f5;
+  --navy-50: #f0f5fb;
+  --gold-500: #c9a84c;
+  --gold-400: #d4b965;
+  --gold-300: #e0ca82;
+  --gold-100: #f7eed2;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --white: #ffffff;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--navy-900);
+  color: var(--white);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+  background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 50%, var(--navy-700) 100%);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,.06) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 30%, rgba(35,78,142,.08) 0%, transparent 50%);
+  animation: drift 20s ease-in-out infinite;
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0,0); }
+  50% { transform: translate(-2%,1%); }
+}
+.hero-content { position: relative; z-index: 1; max-width: 800px; }
+.logo-text {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  color: var(--gold-500);
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.hero h1 span { color: var(--gold-400); }
+.gold-line {
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold-500), var(--gold-300));
+  margin: 24px auto;
+  border-radius: 2px;
+}
+.hero p {
+  font-size: 1.15rem;
+  color: var(--navy-200);
+  line-height: 1.7;
+  max-width: 600px;
+  margin: 0 auto 40px;
+}
+.btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: .95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all .2s ease;
+  cursor: pointer;
+  border: none;
+}
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+  color: var(--navy-900);
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,.25); }
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,.2);
+  color: var(--white);
+}
+.btn-outline:hover { border-color: var(--gold-400); color: var(--gold-400); transform: translateY(-2px); }
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 60px;
+  width: 100%;
+  max-width: 900px;
+}
+.feature {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: left;
+  transition: all .2s ease;
+}
+.feature:hover { background: rgba(255,255,255,.07); border-color: rgba(201,168,76,.2); transform: translateY(-2px); }
+.feature-icon { font-size: 1.5rem; margin-bottom: 12px; }
+.feature h3 { font-size: .95rem; font-weight: 600; margin-bottom: 6px; }
+.feature p { font-size: .8rem; color: var(--navy-300); line-height: 1.5; }
+
+.footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 60px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,.06);
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.footer a {
+  font-size: .8rem;
+  color: var(--navy-300);
+  text-decoration: none;
+  transition: color .2s;
+}
+.footer a:hover { color: var(--gold-400); }
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 2.2rem; }
+  .features { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="hero-content">
+    <div class="logo-text">Adamantem Capital</div>
+    <h1>Agentic <span>Due Diligence</span> System</h1>
+    <div class="gold-line"></div>
+    <p>
+      AI-powered due diligence automation for private equity. 18 specialist agents analyse your data room in parallel, producing investment-committee-ready recommendations in minutes.
+    </p>
+
+    <div class="btn-group">
+      <a href="prototype/app.html" class="btn btn-gold">Launch Prototype</a>
+      <a href="https://github.com/YOUR_USERNAME/adamantem-dd-platform" class="btn btn-outline">View on GitHub</a>
+      <a href="docs/Agentic_Due_Diligence_System.docx" class="btn btn-outline">Download Docs</a>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">&#128193;</div>
+        <h3>VDR Ingestion</h3>
+        <p>Ingest PDFs, Excel, Word, emails, and images. OCR for scanned docs. Deduplication built in.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">&#129302;</div>
+        <h3>18 Specialist Agents</h3>
+        <p>Financial, commercial, technology, legal, operations, HR, ESG, and synthesis agents run in parallel.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">&#128200;</div>
+        <h3>RAG-Powered Analysis</h3>
+        <p>Hybrid vector + keyword search with re-ranking. Every finding is source-attributed.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">&#9888;</div>
+        <h3>Risk Detection</h3>
+        <p>Automated deal-breaker detection with RED/AMBER/GREEN severity scoring across all domains.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">&#9733;</div>
+        <h3>Value Creation</h3>
+        <p>Quantified value-creation levers with conservative, base, and upside scenarios plus 100-day plan.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">&#9998;</div>
+        <h3>IC Report</h3>
+        <p>One-click investment committee memorandum with thesis, valuation, risks, and go/no-go recommendation.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="prototype/app.html">Live Prototype</a>
+      <a href="docs/Agentic_Due_Diligence_System.docx">Architecture Doc</a>
+      <a href="#quickstart">Quick Start Guide</a>
+      <a href="src/">Python Source</a>
+    </div>
+  </div>
+</section>
+</body>
+</html>
