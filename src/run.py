@@ -16,6 +16,8 @@ from agents.operations import OperationsAgent
 from agents.legal import LegalAgent
 from agents.hr import HRAgent
 from agents.esg import ESGAgent
+from agents.outside_in import OutsideInAgent
+from agents.ai_transformation import AITransformationAgent
 from agents.value_creation import ValueCreationAgent
 from agents.deal_breaker import DealBreakerAgent
 from agents.ic_summary import ICSummaryAgent
@@ -25,11 +27,12 @@ from agents.classification import ClassificationAgent
 
 def create_agents() -> dict:
     """Create all domain agents.
-    
+
     Returns:
         Dictionary mapping agent names to agent instances
     """
     agents = {
+        "outside_in": OutsideInAgent(),
         "financial": FinancialAgent(),
         "commercial": CommercialAgent(),
         "technology": TechnologyAgent(),
@@ -37,6 +40,7 @@ def create_agents() -> dict:
         "legal": LegalAgent(),
         "hr": HRAgent(),
         "esg": ESGAgent(),
+        "ai_transformation": AITransformationAgent(),
         "ingestion": IngestionAgent(),
         "classification": ClassificationAgent(),
     }
@@ -45,11 +49,12 @@ def create_agents() -> dict:
 
 def create_full_pipeline() -> list[str]:
     """Get the full pipeline of agents in execution order.
-    
+
     Returns:
         List of agent names in execution order
     """
     return [
+        "outside_in",
         "ingestion",
         "classification",
         "financial",
@@ -59,6 +64,7 @@ def create_full_pipeline() -> list[str]:
         "legal",
         "hr",
         "esg",
+        "ai_transformation",
         "deal_breaker",
         "value_creation",
         "ic_summary",
@@ -120,15 +126,21 @@ def run_analysis(
     agent_name: Optional[str] = None,
     verbose: bool = False,
     ic_only: bool = False,
+    company_name: str = "",
+    sector: str = "",
+    region: str = "Australia",
 ) -> dict:
     """Run due diligence analysis.
-    
+
     Args:
         vdr_path: Path to VDR documents
         agent_name: Optional specific agent to run
         verbose: Enable verbose logging
         ic_only: Run only IC summary pipeline
-        
+        company_name: Target company name (for outside-in analysis)
+        sector: Target company sector
+        region: Target company region
+
     Returns:
         Dictionary with analysis results
     """
@@ -200,15 +212,33 @@ def main():
         action="store_true",
         help="Run only IC summary pipeline",
     )
-    
+    parser.add_argument(
+        "--company",
+        default="",
+        help="Target company name (for outside-in analysis)",
+    )
+    parser.add_argument(
+        "--sector",
+        default="",
+        help="Target company sector",
+    )
+    parser.add_argument(
+        "--region",
+        default="Australia",
+        help="Target company region (default: Australia)",
+    )
+
     args = parser.parse_args()
-    
+
     try:
         results = run_analysis(
             vdr_path=args.vdr,
             agent_name=args.agent,
             verbose=args.verbose,
             ic_only=args.ic_only,
+            company_name=args.company,
+            sector=args.sector,
+            region=args.region,
         )
         
         print(json.dumps(results, indent=2))

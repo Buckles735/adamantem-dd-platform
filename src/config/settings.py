@@ -53,5 +53,13 @@ class Settings:
         ]
     )
 
+    # Extended pipeline phases (outside core domain agents)
+    pre_vdr_agents: list = field(
+        default_factory=lambda: ["outside_in"]
+    )
+    post_domain_agents: list = field(
+        default_factory=lambda: ["ai_transformation"]
+    )
+
 
 settings = Settings()

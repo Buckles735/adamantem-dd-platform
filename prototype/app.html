@@ -706,6 +706,9 @@ h4 { font-size: .95rem; font-weight: 600; color: var(--gray-700); }
         <a class="nav-item" onclick="showPage('deal-overview')">
           <span class="icon">&#9673;</span> Deal Overview
         </a>
+        <a class="nav-item" onclick="showPage('outside-in')">
+          <span class="icon">&#128269;</span> Outside-In Analysis
+        </a>
         <a class="nav-item" onclick="showPage('pipeline')">
           <span class="icon">&#9654;</span> Agent Pipeline
         </a>
@@ -718,6 +721,9 @@ h4 { font-size: .95rem; font-weight: 600; color: var(--gray-700); }
         </a>
         <a class="nav-item" onclick="showPage('value-creation')">
           <span class="icon">&#9733;</span> Value Creation
+        </a>
+        <a class="nav-item" onclick="showPage('ai-transformation')">
+          <span class="icon">&#129302;</span> AI Transformation
         </a>
         <a class="nav-item" onclick="showPage('ic-report')">
           <span class="icon">&#9998;</span> IC Report
@@ -968,9 +974,15 @@ h4 { font-size: .95rem; font-weight: 600; color: var(--gray-700); }
       <div class="pipeline-container">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
           <h3>Agent Pipeline Status</h3>
-          <span class="text-sm text-muted">All agents completed &bull; 142.3s total</span>
+          <span class="text-sm text-muted">All agents completed &bull; 167.5s total</span>
         </div>
         <div class="pipeline">
+          <div class="pipeline-stage" onclick="showPage('outside-in')">
+            <div class="pipeline-node completed">&#128269;</div>
+            <div class="pipeline-label">Outside-In</div>
+            <div class="pipeline-score score-high">0.82</div>
+          </div>
+          <div class="pipeline-connector active"></div>
           <div class="pipeline-stage" onclick="showPage('data-room')">
             <div class="pipeline-node completed">&#128193;</div>
             <div class="pipeline-label">Ingestion</div>
@@ -1089,6 +1101,232 @@ h4 { font-size: .95rem; font-weight: 600; color: var(--gray-700); }
       </div>
     </div>
 
+    <!-- ═══════ PAGE: OUTSIDE-IN ANALYSIS ═══════ -->
+    <div class="page" id="page-outside-in">
+      <h1 style="margin-bottom:4px;">Outside-In Analysis</h1>
+      <p class="text-sm text-muted" style="margin-bottom:28px;">Harris Farm Markets &mdash; Pre-data room public research</p>
+
+      <div class="grid grid-4" style="margin-bottom:24px;">
+        <div class="stat-card" style="border-top:3px solid var(--navy-600);">
+          <div class="stat-label">Market TAM</div>
+          <div class="stat-value">$4.8B</div>
+          <div class="stat-change" style="color:var(--gray-500);">AU premium grocery</div>
+        </div>
+        <div class="stat-card" style="border-top:3px solid var(--gold-500);">
+          <div class="stat-label">Competitive Intensity</div>
+          <div class="stat-value" style="font-size:1.1rem;font-weight:600;">Low-Moderate</div>
+          <div class="stat-change" style="color:var(--gray-500);">No direct competitors at scale</div>
+        </div>
+        <div class="stat-card" style="border-top:3px solid var(--green-500);">
+          <div class="stat-label">News Sentiment</div>
+          <div class="stat-value" style="color:var(--green-500);">+8 / -1</div>
+          <div class="stat-change" style="color:var(--gray-500);">YTD news stories</div>
+        </div>
+        <div class="stat-card" style="border-top:3px solid var(--navy-400);">
+          <div class="stat-label">Public Rating</div>
+          <div class="stat-value">4.6 / 5</div>
+          <div class="stat-change" style="color:var(--gray-500);">Google Reviews (3,847)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="tabs" style="border-bottom:2px solid var(--gray-200);">
+            <div class="tab active" onclick="switchTab(this, 'oi')">Market & Industry</div>
+            <div class="tab" onclick="switchTab(this, 'oi')">Company Profile</div>
+            <div class="tab" onclick="switchTab(this, 'oi')">Competitive Landscape</div>
+            <div class="tab" onclick="switchTab(this, 'oi')">Public Financials</div>
+            <div class="tab" onclick="switchTab(this, 'oi')">Red Flag Screening</div>
+            <div class="tab" onclick="switchTab(this, 'oi')">Customer & Reputation</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="tab-panel active" id="oi-tab-1">
+            <div class="grid grid-2" style="margin-bottom:16px;">
+              <div style="padding:12px;background:var(--navy-50);border-radius:var(--radius-md);">
+                <div class="text-xs text-muted" style="margin-bottom:2px;">Market TAM</div>
+                <div style="font-size:1.15rem;font-weight:600;color:var(--navy-700);">$4.8B</div>
+                <div class="text-sm" style="color:var(--gray-600);margin-top:2px;">Australian premium grocery segment</div>
+              </div>
+              <div style="padding:12px;background:var(--navy-50);border-radius:var(--radius-md);">
+                <div class="text-xs text-muted" style="margin-bottom:2px;">SAM</div>
+                <div style="font-size:1.15rem;font-weight:600;color:var(--navy-700);">$1.2B</div>
+                <div class="text-sm" style="color:var(--gray-600);margin-top:2px;">NSW &amp; QLD retail distribution</div>
+              </div>
+              <div style="padding:12px;background:var(--navy-50);border-radius:var(--radius-md);">
+                <div class="text-xs text-muted" style="margin-bottom:2px;">Segment Growth</div>
+                <div style="font-size:1.15rem;font-weight:600;color:var(--green-500);">6.2% pa</div>
+                <div class="text-sm" style="color:var(--gray-600);margin-top:2px;">vs 2.8% mass market</div>
+              </div>
+              <div style="padding:12px;background:var(--navy-50);border-radius:var(--radius-md);">
+                <div class="text-xs text-muted" style="margin-bottom:2px;">Regulatory Environment</div>
+                <div style="font-size:1.15rem;font-weight:600;color:var(--navy-700);">Stable</div>
+                <div class="text-sm" style="color:var(--gray-600);margin-top:2px;">No material changes forecast</div>
+              </div>
+            </div>
+            <p class="text-sm" style="color:var(--gray-700);line-height:1.7;">Australian premium grocery retail is experiencing consistent growth, driven by consumer premiumisation and willingness to pay for quality and provenance. The segment encompasses independent retailers like Harris Farm Markets, premium chains, and specialty fresh food providers. Distribution remains fragmented, creating opportunities for well-positioned regional players with strong brand equity.</p>
+          </div>
+
+          <div class="tab-panel" id="oi-tab-2">
+            <div class="grid grid-2" style="margin-bottom:16px;">
+              <div style="padding:12px;background:var(--gold-100);border-radius:var(--radius-md);">
+                <div class="text-xs text-muted" style="margin-bottom:2px;">Founded</div>
+                <div style="font-size:1.15rem;font-weight:600;color:var(--gold-500);">1971</div>
+                <div class="text-sm" style="color:var(--gray-600);margin-top:2px;">55 years of market presence</div>
+              </div>
+              <div style="padding:12px;background:var(--gold-100);border-radius:var(--radius-md);">
+                <div class="text-xs text-muted" style="margin-bottom:2px;">Store Count</div>
+                <div style="font-size:1.15rem;font-weight:600;color:var(--gold-500);">32 stores</div>
+                <div class="text-sm" style="color:var(--gray-600);margin-top:2px;">NSW (18), QLD (10), ACT (4)</div>
+              </div>
+              <div style="padding:12px;background:var(--gold-100);border-radius:var(--radius-md);">
+                <div class="text-xs text-muted" style="margin-bottom:2px;">Social Following</div>
+                <div style="font-size:1.15rem;font-weight:600;color:var(--gold-500);">185k followers</div>
+                <div class="text-sm" style="color:var(--gray-600);margin-top:2px;">Instagram, strong engagement</div>
+              </div>
+              <div style="padding:12px;background:var(--gold-100);border-radius:var(--radius-md);">
+                <div class="text-xs text-muted" style="margin-bottom:2px;">Website</div>
+                <div style="font-size:1.15rem;font-weight:600;color:var(--gold-500);">Modern Shopify</div>
+                <div class="text-sm" style="color:var(--gray-600);margin-top:2px;">E-commerce enabled</div>
+              </div>
+            </div>
+            <div style="padding:12px;background:var(--gray-50);border-radius:var(--radius-md);margin-bottom:12px;border-left:3px solid var(--navy-600);">
+              <div class="text-xs text-muted" style="margin-bottom:4px;text-transform:uppercase;">Key Executives</div>
+              <div class="text-sm" style="color:var(--gray-700);"><strong>David Harris</strong> — CEO (28 year tenure, founder's son)</div>
+              <div class="text-sm" style="color:var(--gray-700);margin-top:4px;"><strong>Cathy Harris</strong> — COO (supply chain &amp; operations leadership)</div>
+              <div class="text-sm" style="color:var(--gray-700);margin-top:4px;"><strong>Luke Harris</strong> — Head Buyer (product sourcing &amp; grower relationships)</div>
+            </div>
+            <p class="text-sm" style="color:var(--gray-700);line-height:1.7;">Family-owned business with strong founder legacy and institutional knowledge embedded in leadership team. Digital presence is modern and professionally managed, indicating business sophistication beyond traditional retailer profile.</p>
+          </div>
+
+          <div class="tab-panel" id="oi-tab-3">
+            <div class="grid grid-2" style="margin-bottom:16px;">
+              <div style="padding:12px;background:var(--red-100);border-radius:var(--radius-md);">
+                <div class="text-xs text-muted" style="margin-bottom:2px;">Direct Competitors</div>
+                <div style="font-size:1.15rem;font-weight:600;color:var(--navy-700);">None at scale</div>
+                <div class="text-sm" style="color:var(--gray-600);margin-top:2px;">No equivalent premium retailers in region</div>
+              </div>
+              <div style="padding:12px;background:var(--red-100);border-radius:var(--radius-md);">
+                <div class="text-xs text-muted" style="margin-bottom:2px;">Adjacent Competitors</div>
+                <div style="font-size:1.15rem;font-weight:600;color:var(--navy-700);">Coles/Woolworths</div>
+                <div class="text-sm" style="color:var(--gray-600);margin-top:2px;">Premium ranges expanding</div>
+              </div>
+              <div style="padding:12px;background:var(--navy-50);border-radius:var(--radius-md);">
+                <div class="text-xs text-muted" style="margin-bottom:2px;">Market Share</div>
+                <div style="font-size:1.15rem;font-weight:600;color:var(--navy-700);">~12% (NSW premium)</div>
+                <div class="text-sm" style="color:var(--gray-600);margin-top:2px;">Leading independent position</div>
+              </div>
+              <div style="padding:12px;background:var(--navy-50);border-radius:var(--radius-md);">
+                <div class="text-xs text-muted" style="margin-bottom:2px;">Differentiation</div>
+                <div style="font-size:1.15rem;font-weight:600;color:var(--navy-700);">Direct-to-grower</div>
+                <div class="text-sm" style="color:var(--gray-600);margin-top:2px;">Unique sourcing model</div>
+              </div>
+            </div>
+            <div style="padding:12px;background:var(--amber-100);border-left:3px solid var(--amber-500);border-radius:var(--radius-md);margin-bottom:12px;">
+              <div class="text-xs" style="color:var(--amber-500);text-transform:uppercase;font-weight:600;margin-bottom:4px;">Risk: Amber</div>
+              <p class="text-sm" style="color:var(--gray-700);">Coles and Woolworths are actively expanding their premium grocery ranges with their own-brand products and partnerships with local suppliers. This could erode Harris Farm's differentiation if not managed through brand building and customer loyalty.</p>
+            </div>
+            <p class="text-sm" style="color:var(--gray-700);line-height:1.7;">Harris Farm Markets operates in an attractive competitive position with limited direct competition at scale. The premium grocery segment itself is growing faster than mass-market alternatives, providing tailwinds. Main competitive threats come from adjacent players expanding upmarket rather than direct premium specialists.</p>
+          </div>
+
+          <div class="tab-panel" id="oi-tab-4">
+            <div class="grid grid-2" style="margin-bottom:16px;">
+              <div style="padding:12px;background:var(--navy-50);border-radius:var(--radius-md);">
+                <div class="text-xs text-muted" style="margin-bottom:2px;">Revenue (LTM)</div>
+                <div style="font-size:1.15rem;font-weight:600;color:var(--navy-700);">~$600M+</div>
+                <div class="text-sm" style="color:var(--gray-600);margin-top:2px;">Public data (32 stores, $19M/store avg)</div>
+              </div>
+              <div style="padding:12px;background:var(--navy-50);border-radius:var(--radius-md);">
+                <div class="text-xs text-muted" style="margin-bottom:2px;">ASIC Filings</div>
+                <div style="font-size:1.15rem;font-weight:600;color:var(--navy-700);">Current</div>
+                <div class="text-sm" style="color:var(--gray-600);margin-top:2px;">Company registered &amp; compliant</div>
+              </div>
+              <div style="padding:12px;background:var(--navy-50);border-radius:var(--radius-md);">
+                <div class="text-xs text-muted" style="margin-bottom:2px;">Annual Report</div>
+                <div style="font-size:1.15rem;font-weight:600;color:var(--navy-700);">Available</div>
+                <div class="text-sm" style="color:var(--gray-600);margin-top:2px;">Limited public disclosure (private)</div>
+              </div>
+              <div style="padding:12px;background:var(--navy-50);border-radius:var(--radius-md);">
+                <div class="text-xs text-muted" style="margin-bottom:2px;">Margin Benchmark</div>
+                <div style="font-size:1.15rem;font-weight:600;color:var(--gold-500);">5-7% EBITDA</div>
+                <div class="text-sm" style="color:var(--gray-600);margin-top:2px;">Grocery industry standard</div>
+              </div>
+            </div>
+            <p class="text-sm" style="color:var(--gray-700);line-height:1.7;">Harris Farm Markets operates as a private company with limited public financial disclosure. Public data is derived from store count estimates and retail industry benchmarks. The company maintains compliance with ASIC requirements for private company registration. Full financial data room will be provided during exclusive negotiation phase.</p>
+          </div>
+
+          <div class="tab-panel" id="oi-tab-5">
+            <div style="margin-bottom:16px;">
+              <div style="padding:12px;background:var(--amber-100);border-left:3px solid var(--amber-500);border-radius:var(--radius-md);margin-bottom:8px;">
+                <div class="text-xs" style="color:var(--amber-500);text-transform:uppercase;font-weight:600;margin-bottom:4px;">Minor Concern: Amber</div>
+                <p class="text-sm" style="color:var(--gray-700);">March 2024: Single news story regarding delivery logistics issue during peak season. Issue resolved within one week. No ongoing operational impact reported.</p>
+              </div>
+              <div style="padding:12px;background:var(--green-100);border-left:3px solid var(--green-500);border-radius:var(--radius-md);margin-bottom:8px;">
+                <div class="text-xs" style="color:var(--green-500);text-transform:uppercase;font-weight:600;margin-bottom:4px;">Green: Clean</div>
+                <p class="text-sm" style="color:var(--gray-700);">No litigation cases identified in public domain. Harris Farm Markets and key executives have clean legal record.</p>
+              </div>
+              <div style="padding:12px;background:var(--green-100);border-left:3px solid var(--green-500);border-radius:var(--radius-md);margin-bottom:8px;">
+                <div class="text-xs" style="color:var(--green-500);text-transform:uppercase;font-weight:600;margin-bottom:4px;">Green: Clean</div>
+                <p class="text-sm" style="color:var(--gray-700);">No regulatory actions, fines, or compliance breaches found in ASIC or regulatory databases.</p>
+              </div>
+              <div style="padding:12px;background:var(--green-100);border-left:3px solid var(--green-500);border-radius:var(--radius-md);">
+                <div class="text-xs" style="color:var(--green-500);text-transform:uppercase;font-weight:600;margin-bottom:4px;">Green: Clean</div>
+                <p class="text-sm" style="color:var(--gray-700);">No management controversies or significant personnel changes reported in media or industry sources.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="oi-tab-6">
+            <div class="grid grid-2" style="margin-bottom:16px;">
+              <div style="padding:12px;background:var(--green-100);border-radius:var(--radius-md);">
+                <div class="text-xs text-muted" style="margin-bottom:2px;">Google Reviews</div>
+                <div style="font-size:1.15rem;font-weight:600;color:var(--green-500);">4.6 / 5.0</div>
+                <div class="text-sm" style="color:var(--gray-600);margin-top:2px;">3,847 reviews (recent 12m)</div>
+              </div>
+              <div style="padding:12px;background:var(--green-100);border-radius:var(--radius-md);">
+                <div class="text-xs text-muted" style="margin-bottom:2px;">Glassdoor Rating</div>
+                <div style="font-size:1.15rem;font-weight:600;color:var(--navy-700);">4.1 / 5.0</div>
+                <div class="text-sm" style="color:var(--gray-600);margin-top:2px;">82 employee reviews</div>
+              </div>
+              <div style="padding:12px;background:var(--gold-100);border-radius:var(--radius-md);">
+                <div class="text-xs text-muted" style="margin-bottom:2px;">Industry Awards</div>
+                <div style="font-size:1.15rem;font-weight:600;color:var(--gold-500);">2022-2024</div>
+                <div class="text-sm" style="color:var(--gray-600);margin-top:2px;">Best Premium Grocer recognition</div>
+              </div>
+              <div style="padding:12px;background:var(--navy-50);border-radius:var(--radius-md);">
+                <div class="text-xs text-muted" style="margin-bottom:2px;">Customer Loyalty</div>
+                <div style="font-size:1.15rem;font-weight:600;color:var(--navy-700);">Strong</div>
+                <div class="text-sm" style="color:var(--gray-600);margin-top:2px;">Repeat customer base evident</div>
+              </div>
+            </div>
+            <p class="text-sm" style="color:var(--gray-700);line-height:1.7;">Customer sentiment is overwhelmingly positive across all tracked platforms. Google reviews reflect consistent praise for product quality, freshness, and customer service. Glassdoor employee reviews indicate strong workplace culture and retention. Industry awards validate market position and consumer perception.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:24px;">
+        <div class="card-header"><h3>Preliminary Investment Thesis</h3></div>
+        <div class="card-body">
+          <p class="text-sm" style="color:var(--gray-700);line-height:1.8;margin-bottom:12px;">
+            Harris Farm Markets represents a compelling investment opportunity within the premium Australian grocery retail segment. The business operates in a market growing at 6.2% annually, with limited direct competition and a differentiated direct-to-grower sourcing model that creates meaningful cost and quality advantages. The brand commands strong customer loyalty, evidenced by 4.6/5 Google ratings, 185k engaged social followers, and three consecutive years of industry awards recognition.
+          </p>
+          <p class="text-sm" style="color:var(--gray-700);line-height:1.8;">
+            Pre-acquisition research has identified no material red flags in the public domain. The business operates with clean regulatory and legal standing, maintains modern digital infrastructure (Shopify e-commerce, active social media), and demonstrates strong employee satisfaction (4.1/5 Glassdoor). The family leadership team has built a resilient multi-generational business with institutional knowledge that transfers to new ownership. These characteristics position Harris Farm Markets as a stable platform for value creation through store rollout, operational optimisation, and supply chain leverage.
+          </p>
+          <div style="margin-top:16px;padding:12px;background:var(--navy-50);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:space-between;">
+            <div>
+              <div class="text-xs text-muted" style="margin-bottom:2px;">CONFIDENCE SCORE</div>
+              <div style="font-size:1.3rem;font-weight:700;color:var(--green-500);">0.82</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="text-xs text-muted" style="margin-bottom:2px;">SOURCES REVIEWED</div>
+              <div style="font-size:1.1rem;font-weight:600;color:var(--navy-700);">Public domain research</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- ═══════ PAGE: PIPELINE ═══════ -->
     <div class="page" id="page-pipeline">
       <h1 style="margin-bottom:4px;">Agent Pipeline</h1>
@@ -1097,6 +1335,12 @@ h4 { font-size: .95rem; font-weight: 600; color: var(--gray-700); }
       <div class="pipeline-container" style="margin-bottom:24px;">
         <h3 style="margin-bottom:16px;">Execution Flow</h3>
         <div class="pipeline">
+          <div class="pipeline-stage">
+            <div class="pipeline-node completed">&#128269;</div>
+            <div class="pipeline-label">Outside-In</div>
+            <div class="pipeline-score score-high">14.8s</div>
+          </div>
+          <div class="pipeline-connector active"></div>
           <div class="pipeline-stage">
             <div class="pipeline-node completed">&#128193;</div>
             <div class="pipeline-label">Ingestion</div>
@@ -1152,6 +1396,12 @@ h4 { font-size: .95rem; font-weight: 600; color: var(--gray-700); }
           </div>
           <div class="pipeline-connector active"></div>
           <div class="pipeline-stage">
+            <div class="pipeline-node completed">&#129302;</div>
+            <div class="pipeline-label">AI Transform</div>
+            <div class="pipeline-score score-high">11.4s</div>
+          </div>
+          <div class="pipeline-connector active"></div>
+          <div class="pipeline-stage">
             <div class="pipeline-node completed">&#9733;</div>
             <div class="pipeline-label">Value Creation</div>
             <div class="pipeline-score score-high">9.8s</div>
@@ -1175,13 +1425,13 @@ h4 { font-size: .95rem; font-weight: 600; color: var(--gray-700); }
       <div class="grid grid-3" style="margin-bottom:24px;">
         <div class="stat-card">
           <div class="stat-label">Total Execution Time</div>
-          <div class="stat-value">142.3s</div>
+          <div class="stat-value">167.5s</div>
           <div class="stat-change" style="color:var(--gray-500);">Parallel domain agents: 18.2s (longest)</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Total Tokens Used</div>
-          <div class="stat-value">487,293</div>
-          <div class="stat-change" style="color:var(--gray-500);">~$7.30 estimated cost</div>
+          <div class="stat-value">578,523</div>
+          <div class="stat-change" style="color:var(--gray-500);">~$8.68 estimated cost</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Documents Analysed</div>
@@ -1199,6 +1449,7 @@ h4 { font-size: .95rem; font-weight: 600; color: var(--gray-700); }
               <tr><th>Agent</th><th>Phase</th><th>Duration</th><th>Tokens</th><th>Confidence</th><th>Risk Flags</th><th>Status</th></tr>
             </thead>
             <tbody>
+              <tr><td>Outside-In Research</td><td>0 (Pre-VDR)</td><td class="font-mono">14.8s</td><td class="font-mono">42,310</td><td>0.82</td><td>1</td><td><span class="deal-status status-complete" style="font-size:.65rem;">Complete</span></td></tr>
               <tr><td>Ingestion</td><td>1 (Sequential)</td><td class="font-mono">12.4s</td><td class="font-mono">18,420</td><td>N/A</td><td>0</td><td><span class="deal-status status-complete" style="font-size:.65rem;">Complete</span></td></tr>
               <tr><td>Classification</td><td>2 (Sequential)</td><td class="font-mono">8.7s</td><td class="font-mono">24,310</td><td>0.94</td><td>0</td><td><span class="deal-status status-complete" style="font-size:.65rem;">Complete</span></td></tr>
               <tr><td>Financial Analysis</td><td>3 (Parallel)</td><td class="font-mono">18.2s</td><td class="font-mono">67,840</td><td>0.87</td><td>2</td><td><span class="deal-status status-complete" style="font-size:.65rem;">Complete</span></td></tr>
@@ -1208,7 +1459,8 @@ h4 { font-size: .95rem; font-weight: 600; color: var(--gray-700); }
               <tr><td>Legal</td><td>3 (Parallel)</td><td class="font-mono">17.8s</td><td class="font-mono">62,450</td><td>0.84</td><td>3</td><td><span class="deal-status status-complete" style="font-size:.65rem;">Complete</span></td></tr>
               <tr><td>HR &amp; Leadership</td><td>3 (Parallel)</td><td class="font-mono">13.6s</td><td class="font-mono">38,920</td><td>0.68</td><td>2</td><td><span class="deal-status status-complete" style="font-size:.65rem;">Complete</span></td></tr>
               <tr><td>ESG</td><td>3 (Parallel)</td><td class="font-mono">11.2s</td><td class="font-mono">29,840</td><td>0.75</td><td>1</td><td><span class="deal-status status-complete" style="font-size:.65rem;">Complete</span></td></tr>
-              <tr><td>Value Creation</td><td>4 (Sequential)</td><td class="font-mono">9.8s</td><td class="font-mono">45,620</td><td>0.81</td><td>0</td><td><span class="deal-status status-complete" style="font-size:.65rem;">Complete</span></td></tr>
+              <tr><td>AI Transformation</td><td>4a (Sequential)</td><td class="font-mono">11.4s</td><td class="font-mono">48,920</td><td>0.76</td><td>2</td><td><span class="deal-status status-complete" style="font-size:.65rem;">Complete</span></td></tr>
+              <tr><td>Value Creation</td><td>4b (Sequential)</td><td class="font-mono">9.8s</td><td class="font-mono">45,620</td><td>0.81</td><td>0</td><td><span class="deal-status status-complete" style="font-size:.65rem;">Complete</span></td></tr>
               <tr><td>Deal-Breaker</td><td>5 (Sequential)</td><td class="font-mono">6.4s</td><td class="font-mono">31,280</td><td>0.76</td><td>2 RED</td><td><span class="deal-status" style="background:var(--amber-100);color:var(--amber-500);font-size:.65rem;">Flagged</span></td></tr>
               <tr><td>IC Summary</td><td>6 (Sequential)</td><td class="font-mono">12.1s</td><td class="font-mono">56,333</td><td>0.78</td><td>N/A</td><td><span class="deal-status status-complete" style="font-size:.65rem;">Complete</span></td></tr>
             </tbody>
@@ -1348,6 +1600,42 @@ h4 { font-size: .95rem; font-weight: 600; color: var(--gray-700); }
             <div><div class="agent-metric-label">Sources</div><div class="agent-metric-value">17 docs</div></div>
           </div>
         </div>
+
+        <!-- Outside-In Research -->
+        <div class="agent-card" onclick="showAgentDetail('outsideIn')">
+          <div class="agent-header">
+            <div class="agent-icon" style="background:#e9d5ff;color:#7c3aed;">&#128269;</div>
+            <div>
+              <h4>Outside-In Research</h4>
+              <div class="text-xs text-muted">Public research, market validation, reputation</div>
+            </div>
+            <div class="agent-status-dot dot-green"></div>
+          </div>
+          <p class="text-sm" style="color:var(--gray-600);">Public research confirms strong market positioning. Premium grocery growing 6.2% pa. No material red flags in public domain. Google 4.6/5, Glassdoor 4.1/5.</p>
+          <div class="agent-metrics">
+            <div><div class="agent-metric-label">Confidence</div><div class="agent-metric-value" style="color:var(--green-500);">0.82</div></div>
+            <div><div class="agent-metric-label">Risks</div><div class="agent-metric-value">1 Amber</div></div>
+            <div><div class="agent-metric-label">Sources</div><div class="agent-metric-value">Public</div></div>
+          </div>
+        </div>
+
+        <!-- AI Transformation -->
+        <div class="agent-card" onclick="showAgentDetail('aiTransformation')">
+          <div class="agent-header">
+            <div class="agent-icon" style="background:#e9d5ff;color:#7c3aed;">&#129302;</div>
+            <div>
+              <h4>AI Transformation</h4>
+              <div class="text-xs text-muted">Process automation, technology readiness, opportunity</div>
+            </div>
+            <div class="agent-status-dot dot-green"></div>
+          </div>
+          <p class="text-sm" style="color:var(--gray-600);">Identified $4.2M-$7.8M EBITDA opportunity through AI automation. 5 quick-win use cases. Tech readiness 6.4/10. 3-year ROI of 2.3x.</p>
+          <div class="agent-metrics">
+            <div><div class="agent-metric-label">Confidence</div><div class="agent-metric-value" style="color:var(--green-500);">0.76</div></div>
+            <div><div class="agent-metric-label">Risks</div><div class="agent-metric-value">2 Amber</div></div>
+            <div><div class="agent-metric-label">Sources</div><div class="agent-metric-value">Cross-domain</div></div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1443,17 +1731,17 @@ h4 { font-size: .95rem; font-weight: 600; color: var(--gray-700); }
       <div class="grid grid-3" style="margin-bottom:24px;">
         <div class="stat-card" style="border-top:3px solid var(--gold-500);">
           <div class="stat-label">Total Value Potential (Base)</div>
-          <div class="stat-value" style="color:var(--gold-500);">$11.2M</div>
+          <div class="stat-value" style="color:var(--gold-500);">$13.6M</div>
           <div class="stat-change" style="color:var(--gray-500);">EBITDA uplift over 3 years</div>
         </div>
         <div class="stat-card" style="border-top:3px solid var(--navy-600);">
           <div class="stat-label">Conservative Estimate</div>
-          <div class="stat-value">$8.2M</div>
+          <div class="stat-value">$9.9M</div>
           <div class="stat-change" style="color:var(--gray-500);">60% probability weighted</div>
         </div>
         <div class="stat-card" style="border-top:3px solid var(--green-500);">
           <div class="stat-label">Upside Estimate</div>
-          <div class="stat-value" style="color:var(--green-500);">$14.7M</div>
+          <div class="stat-value" style="color:var(--green-500);">$17.8M</div>
           <div class="stat-change up">Requires full execution</div>
         </div>
       </div>
@@ -1490,6 +1778,34 @@ h4 { font-size: .95rem; font-weight: 600; color: var(--gray-700); }
         </div>
       </div>
 
+      <div class="card" style="margin-bottom:24px;">
+        <div class="card-header"><h3>AI-Driven Value Creation</h3></div>
+        <div class="card-body">
+          <div class="bar-chart">
+            <div class="bar-item">
+              <div class="bar-label">Inventory AI & Demand Forecasting</div>
+              <div class="bar-track"><div class="bar-fill" style="background:linear-gradient(90deg,#7c3aed,#a78bfa);width:55%;">$1.2M</div></div>
+            </div>
+            <div class="bar-item">
+              <div class="bar-label">Supply Chain Optimisation</div>
+              <div class="bar-track"><div class="bar-fill" style="background:linear-gradient(90deg,#7c3aed,#a78bfa);width:42%;">$920k</div></div>
+            </div>
+            <div class="bar-item">
+              <div class="bar-label">Finance Automation</div>
+              <div class="bar-track"><div class="bar-fill" style="background:linear-gradient(90deg,#7c3aed,#a78bfa);width:19%;">$420k</div></div>
+            </div>
+            <div class="bar-item">
+              <div class="bar-label">Customer Service AI</div>
+              <div class="bar-track"><div class="bar-fill" style="background:linear-gradient(90deg,#7c3aed,#a78bfa);width:13%;">$280k</div></div>
+            </div>
+            <div class="bar-item">
+              <div class="bar-label">HR Automation</div>
+              <div class="bar-track"><div class="bar-fill" style="background:linear-gradient(90deg,#7c3aed,#a78bfa);width:13%;">$280k</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- 100-Day Plan -->
       <div class="card">
         <div class="card-header">
@@ -1509,6 +1825,362 @@ h4 { font-size: .95rem; font-weight: 600; color: var(--gray-700); }
               <tr><td><span style="color:var(--navy-500);font-weight:600;">P3</span></td><td>Develop private label product roadmap</td><td>Commercial</td><td>Days 60-100</td><td>$1.7M margin uplift</td></tr>
             </tbody>
           </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════ PAGE: AI TRANSFORMATION ASSESSMENT ═══════ -->
+    <div class="page" id="page-ai-transformation">
+      <h1 style="margin-bottom:4px;">AI Transformation Assessment</h1>
+      <p class="text-sm text-muted" style="margin-bottom:28px;">Harris Farm Markets &mdash; Post-acquisition AI opportunity and implementation roadmap</p>
+
+      <div class="grid grid-4" style="margin-bottom:24px;">
+        <div class="stat-card" style="border-top:3px solid var(--purple-600);">
+          <div class="stat-label">Total AI Opportunity</div>
+          <div class="stat-value" style="font-size:1.05rem;">$4.2M-$7.8M</div>
+          <div class="stat-change" style="color:var(--gray-500);">EBITDA uplift (3 years)</div>
+        </div>
+        <div class="stat-card" style="border-top:3px solid var(--navy-600);">
+          <div class="stat-label">Tech Readiness Score</div>
+          <div class="stat-value">6.4 / 10</div>
+          <div class="stat-change" style="color:var(--gray-500);">Moderate, improving</div>
+        </div>
+        <div class="stat-card" style="border-top:3px solid var(--green-500);">
+          <div class="stat-label">Quick Wins Identified</div>
+          <div class="stat-value">5</div>
+          <div class="stat-change" style="color:var(--gray-500);">$700k-$1.2M in 6mo</div>
+        </div>
+        <div class="stat-card" style="border-top:3px solid var(--gold-500);">
+          <div class="stat-label">3-Year ROI</div>
+          <div class="stat-value" style="color:var(--gold-500);">2.3x</div>
+          <div class="stat-change" style="color:var(--gray-500);">Conservative base case</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="tabs" style="border-bottom:2px solid var(--gray-200);">
+            <div class="tab active" onclick="switchTab(this, 'ai')">Process Automation</div>
+            <div class="tab" onclick="switchTab(this, 'ai')">Technology Readiness</div>
+            <div class="tab" onclick="switchTab(this, 'ai')">Use Case Matrix</div>
+            <div class="tab" onclick="switchTab(this, 'ai')">Data Assets</div>
+            <div class="tab" onclick="switchTab(this, 'ai')">Phased Roadmap</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="tab-panel active" id="ai-tab-1">
+            <div style="overflow-x:auto;margin-bottom:16px;">
+              <table class="data-table" style="width:100%;min-width:900px;">
+                <thead>
+                  <tr>
+                    <th>Process Area</th>
+                    <th>Current State</th>
+                    <th>AI Opportunity</th>
+                    <th>Complexity</th>
+                    <th>EBITDA Impact</th>
+                    <th>Timeline</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Customer Service</strong></td>
+                    <td>Phone/email support</td>
+                    <td>AI chatbot + intelligent routing</td>
+                    <td><span style="background:var(--green-100);color:var(--green-500);padding:2px 8px;border-radius:3px;font-size:.75rem;">Low</span></td>
+                    <td class="font-mono">$180k-$280k</td>
+                    <td>3-4 months</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Inventory & Operations</strong></td>
+                    <td>Manual reorder points</td>
+                    <td>ML demand forecasting</td>
+                    <td><span style="background:var(--amber-100);color:var(--amber-500);padding:2px 8px;border-radius:3px;font-size:.75rem;">Medium</span></td>
+                    <td class="font-mono">$650k-$1.2M</td>
+                    <td>6-8 months</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Supply Chain</strong></td>
+                    <td>Manual grower coordination</td>
+                    <td>Demand planning + waste prediction</td>
+                    <td><span style="background:var(--amber-100);color:var(--amber-500);padding:2px 8px;border-radius:3px;font-size:.75rem;">Medium</span></td>
+                    <td class="font-mono">$480k-$920k</td>
+                    <td>5-7 months</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Finance & Accounting</strong></td>
+                    <td>Semi-automated AR/AP</td>
+                    <td>Full automation + forecasting</td>
+                    <td><span style="background:var(--green-100);color:var(--green-500);padding:2px 8px;border-radius:3px;font-size:.75rem;">Low-Med</span></td>
+                    <td class="font-mono">$220k-$420k</td>
+                    <td>3-6 months</td>
+                  </tr>
+                  <tr>
+                    <td><strong>HR & Recruitment</strong></td>
+                    <td>Manual screening</td>
+                    <td>AI matching + onboarding automation</td>
+                    <td><span style="background:var(--green-100);color:var(--green-500);padding:2px 8px;border-radius:3px;font-size:.75rem;">Low</span></td>
+                    <td class="font-mono">$150k-$280k</td>
+                    <td>2-3 months</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="padding:12px;background:var(--navy-50);border-radius:var(--radius-md);border-left:3px solid var(--navy-600);">
+              <div class="text-xs" style="color:var(--navy-600);text-transform:uppercase;font-weight:600;margin-bottom:4px;">TOTAL ADDRESSABLE AUTOMATION</div>
+              <div style="font-size:1.1rem;color:var(--navy-700);"><strong>$1.68M-$3.1M annual EBITDA impact</strong></div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="ai-tab-2">
+            <div class="grid grid-2" style="margin-bottom:16px;gap:16px;">
+              <div style="padding:16px;background:var(--navy-50);border-radius:var(--radius-md);border-left:3px solid var(--amber-500);">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                  <h4 style="color:var(--navy-700);font-size:.95rem;margin:0;">Data Maturity</h4>
+                  <div style="font-size:1.3rem;font-weight:700;color:var(--amber-500);">5.2</div>
+                </div>
+                <div style="height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;margin-bottom:8px;">
+                  <div style="width:52%;height:100%;background:var(--amber-500);"></div>
+                </div>
+                <p class="text-xs" style="color:var(--gray-600);line-height:1.6;">Structured POS/ERP data but siloed. 6-month cleanup needed before advanced ML models.</p>
+              </div>
+              <div style="padding:16px;background:var(--navy-50);border-radius:var(--radius-md);border-left:3px solid var(--green-500);">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                  <h4 style="color:var(--navy-700);font-size:.95rem;margin:0;">API Ecosystem</h4>
+                  <div style="font-size:1.3rem;font-weight:700;color:var(--green-500);">6.1</div>
+                </div>
+                <div style="height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;margin-bottom:8px;">
+                  <div style="width:61%;height:100%;background:var(--green-500);"></div>
+                </div>
+                <p class="text-xs" style="color:var(--gray-600);line-height:1.6;">SAP &amp; Shopify have APIs. Legacy POS is constraint for real-time automation.</p>
+              </div>
+              <div style="padding:16px;background:var(--navy-50);border-radius:var(--radius-md);border-left:3px solid var(--amber-500);">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                  <h4 style="color:var(--navy-700);font-size:.95rem;margin:0;">Tech Stack</h4>
+                  <div style="font-size:1.3rem;font-weight:700;color:var(--amber-500);">5.8</div>
+                </div>
+                <div style="height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;margin-bottom:8px;">
+                  <div style="width:58%;height:100%;background:var(--amber-500);"></div>
+                </div>
+                <p class="text-xs" style="color:var(--gray-600);line-height:1.6;">Modern e-commerce (Shopify), legacy POS drags overall score. Modernisation planned.</p>
+              </div>
+              <div style="padding:16px;background:var(--navy-50);border-radius:var(--radius-md);border-left:3px solid var(--green-500);">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                  <h4 style="color:var(--navy-700);font-size:.95rem;margin:0;">Cloud Readiness</h4>
+                  <div style="font-size:1.3rem;font-weight:700;color:var(--green-500);">6.5</div>
+                </div>
+                <div style="height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;margin-bottom:8px;">
+                  <div style="width:65%;height:100%;background:var(--green-500);"></div>
+                </div>
+                <p class="text-xs" style="color:var(--gray-600);line-height:1.6;">SAP cloud-ready, Shopify native cloud. Infrastructure to support AI models.</p>
+              </div>
+              <div style="padding:16px;background:var(--navy-50);border-radius:var(--radius-md);border-left:3px solid var(--amber-500);">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                  <h4 style="color:var(--navy-700);font-size:.95rem;margin:0;">Security Posture</h4>
+                  <div style="font-size:1.3rem;font-weight:700;color:var(--amber-500);">5.5</div>
+                </div>
+                <div style="height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;margin-bottom:8px;">
+                  <div style="width:55%;height:100%;background:var(--amber-500);"></div>
+                </div>
+                <p class="text-xs" style="color:var(--gray-600);line-height:1.6;">Basic retail security, needs strengthening for AI/data governance.</p>
+              </div>
+              <div style="padding:16px;background:var(--gold-100);border-radius:var(--radius-md);border-left:3px solid var(--gold-500);">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                  <h4 style="color:var(--navy-700);font-size:.95rem;margin:0;">OVERALL READINESS</h4>
+                  <div style="font-size:1.4rem;font-weight:700;color:var(--gold-500);">6.4 / 10</div>
+                </div>
+                <div style="height:8px;background:var(--gray-200);border-radius:3px;overflow:hidden;margin-bottom:8px;">
+                  <div style="width:64%;height:100%;background:linear-gradient(90deg,#c9a84c,#d4b965);"></div>
+                </div>
+                <p class="text-xs" style="color:var(--gray-700);line-height:1.6;font-weight:600;">Moderate readiness. POS modernisation will unlock Phase 2 &amp; 3 initiatives.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="ai-tab-3">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+              <div>
+                <div style="padding:12px;margin-bottom:12px;background:var(--green-50);border:2px solid var(--green-200);border-radius:var(--radius-md);">
+                  <div style="font-size:.85rem;color:var(--green-700);font-weight:700;text-transform:uppercase;margin-bottom:8px;">High Impact, Low Complexity</div>
+                  <div style="font-weight:600;color:var(--green-700);font-size:.95rem;margin-bottom:12px;">QUICK WINS</div>
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    <div style="padding:8px;background:white;border-radius:var(--radius-sm);border-left:3px solid var(--green-500);">
+                      <div style="font-size:.85rem;font-weight:600;color:var(--gray-800);">Customer Chatbot</div>
+                      <div style="font-size:.8rem;color:var(--green-500);margin-top:2px;">$280k impact</div>
+                    </div>
+                    <div style="padding:8px;background:white;border-radius:var(--radius-sm);border-left:3px solid var(--green-500);">
+                      <div style="font-size:.85rem;font-weight:600;color:var(--gray-800);">Basic Demand Forecasting</div>
+                      <div style="font-size:.8rem;color:var(--green-500);margin-top:2px;">$500k impact</div>
+                    </div>
+                    <div style="padding:8px;background:white;border-radius:var(--radius-sm);border-left:3px solid var(--green-500);">
+                      <div style="font-size:.85rem;font-weight:600;color:var(--gray-800);">Finance Automation</div>
+                      <div style="font-size:.8rem;color:var(--green-500);margin-top:2px;">$420k impact</div>
+                    </div>
+                  </div>
+                </div>
+                <div style="padding:12px;background:var(--amber-50);border:2px solid var(--amber-200);border-radius:var(--radius-md);">
+                  <div style="font-size:.85rem;color:var(--amber-700);font-weight:700;text-transform:uppercase;margin-bottom:8px;">Lower Impact, Low Complexity</div>
+                  <div style="font-weight:600;color:var(--amber-700);font-size:.95rem;margin-bottom:12px;">TACTICAL</div>
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    <div style="padding:8px;background:white;border-radius:var(--radius-sm);border-left:3px solid var(--amber-500);">
+                      <div style="font-size:.85rem;font-weight:600;color:var(--gray-800);">HR Automation</div>
+                      <div style="font-size:.8rem;color:var(--amber-500);margin-top:2px;">$280k impact</div>
+                    </div>
+                    <div style="padding:8px;background:white;border-radius:var(--radius-sm);border-left:3px solid var(--amber-500);">
+                      <div style="font-size:.85rem;font-weight:600;color:var(--gray-800);">Automated Reporting</div>
+                      <div style="font-size:.8rem;color:var(--amber-500);margin-top:2px;">$150k impact</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div style="padding:12px;margin-bottom:12px;background:var(--purple-50);border:2px solid var(--purple-200);border-radius:var(--radius-md);">
+                  <div style="font-size:.85rem;color:var(--purple-700);font-weight:700;text-transform:uppercase;margin-bottom:8px;">High Impact, High Complexity</div>
+                  <div style="font-weight:600;color:var(--purple-700);font-size:.95rem;margin-bottom:12px;">STRATEGIC</div>
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    <div style="padding:8px;background:white;border-radius:var(--radius-sm);border-left:3px solid var(--purple-500);">
+                      <div style="font-size:.85rem;font-weight:600;color:var(--gray-800);">End-to-End Supply Chain AI</div>
+                      <div style="font-size:.8rem;color:var(--purple-500);margin-top:2px;">$920k impact</div>
+                    </div>
+                    <div style="padding:8px;background:white;border-radius:var(--radius-sm);border-left:3px solid var(--purple-500);">
+                      <div style="font-size:.85rem;font-weight:600;color:var(--gray-800);">Personalised Recommendations</div>
+                      <div style="font-size:.8rem;color:var(--purple-500);margin-top:2px;">$450k impact</div>
+                    </div>
+                  </div>
+                </div>
+                <div style="padding:12px;background:var(--gray-100);border:2px solid var(--gray-300);border-radius:var(--radius-md);">
+                  <div style="font-size:.85rem;color:var(--gray-700);font-weight:700;text-transform:uppercase;margin-bottom:8px;">Lower Impact, High Complexity</div>
+                  <div style="font-weight:600;color:var(--gray-700);font-size:.95rem;margin-bottom:12px;">EVALUATE LATER</div>
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    <div style="padding:8px;background:white;border-radius:var(--radius-sm);border-left:3px solid var(--gray-400);">
+                      <div style="font-size:.85rem;font-weight:600;color:var(--gray-800);">Dynamic Pricing Engine</div>
+                    </div>
+                    <div style="padding:8px;background:white;border-radius:var(--radius-sm);border-left:3px solid var(--gray-400);">
+                      <div style="font-size:.85rem;font-weight:600;color:var(--gray-800);">Predictive Customer LTV</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="ai-tab-4">
+            <div class="grid grid-2" style="margin-bottom:16px;">
+              <div style="padding:16px;background:var(--green-50);border-radius:var(--radius-md);border-left:3px solid var(--green-500);">
+                <h4 style="color:var(--green-700);margin-bottom:8px;">Customer Transaction Data</h4>
+                <div style="padding:8px;background:white;border-radius:var(--radius-sm);margin-bottom:8px;">
+                  <div class="text-xs" style="color:var(--gray-600);margin-bottom:2px;">VOLUME</div>
+                  <div style="font-weight:600;color:var(--navy-700);">2.3M transactions/year</div>
+                </div>
+                <p class="text-sm" style="color:var(--gray-700);line-height:1.6;">Rich purchase history, loyalty programme data, customer segmentation information. <strong>HIGH value</strong> for recommendation engine, CLV modelling, and personalisation initiatives.</p>
+              </div>
+              <div style="padding:16px;background:var(--green-50);border-radius:var(--radius-md);border-left:3px solid var(--green-500);">
+                <h4 style="color:var(--green-700);margin-bottom:8px;">POS & Inventory Data</h4>
+                <div style="padding:8px;background:white;border-radius:var(--radius-sm);margin-bottom:8px;">
+                  <div class="text-xs" style="color:var(--gray-600);margin-bottom:2px;">COVERAGE</div>
+                  <div style="font-weight:600;color:var(--navy-700);">32 stores, daily updates</div>
+                </div>
+                <p class="text-sm" style="color:var(--gray-700);line-height:1.6;">Daily stock levels, waste tracking, product movement data. <strong>HIGH value</strong> for demand forecasting, inventory optimisation, and waste minimisation AI.</p>
+              </div>
+              <div style="padding:16px;background:var(--gold-50);border-radius:var(--radius-md);border-left:3px solid var(--gold-500);">
+                <h4 style="color:var(--gold-700);margin-bottom:8px;">Grower Network Data</h4>
+                <div style="padding:8px;background:white;border-radius:var(--radius-sm);margin-bottom:8px;">
+                  <div class="text-xs" style="color:var(--gray-600);margin-bottom:2px;">SCALE</div>
+                  <div style="font-weight:600;color:var(--navy-700);">200+ supplier relationships</div>
+                </div>
+                <p class="text-sm" style="color:var(--gray-700);line-height:1.6;">Yield data, quality metrics, seasonal patterns, delivery schedules. <strong>MEDIUM-HIGH value</strong> for supply chain optimisation and supplier AI matching.</p>
+              </div>
+              <div style="padding:16px;background:var(--navy-50);border-radius:var(--radius-md);border-left:3px solid var(--navy-400);">
+                <h4 style="color:var(--navy-700);margin-bottom:8px;">Weather & Seasonal Data</h4>
+                <div style="padding:8px;background:white;border-radius:var(--radius-sm);margin-bottom:8px;">
+                  <div class="text-xs" style="color:var(--gray-600);margin-bottom:2px;">AVAILABILITY</div>
+                  <div style="font-weight:600;color:var(--navy-700);">External data layers</div>
+                </div>
+                <p class="text-sm" style="color:var(--gray-700);line-height:1.6;">External weather APIs, seasonal calendars, event data. <strong>MEDIUM value</strong> as enrichment layer for demand correlation and event-driven forecasting.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="ai-tab-5">
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div style="padding:16px;background:var(--gold-50);border-left:6px solid var(--gold-500);border-radius:var(--radius-md);">
+                <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:12px;">
+                  <div>
+                    <h4 style="color:var(--gold-700);margin:0;">Phase 1: Foundation + Quick Wins</h4>
+                    <div class="text-xs" style="color:var(--gray-600);margin-top:4px;">Months 0-6</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div style="font-size:.85rem;color:var(--gray-600);">Investment</div>
+                    <div style="font-weight:700;color:var(--gold-700);">$200k-$300k</div>
+                  </div>
+                </div>
+                <p class="text-sm" style="color:var(--gray-700);margin-bottom:8px;line-height:1.6;">Implement customer service chatbot, finance automation, establish data governance layer and begin data remediation. Quick wins deliver immediate EBITDA uplift.</p>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(201,168,76,.2);">
+                  <div>
+                    <div class="text-xs" style="color:var(--gray-600);text-transform:uppercase;">EBITDA Impact</div>
+                    <div style="font-weight:600;color:var(--gold-700);">$400k-$700k</div>
+                  </div>
+                  <div>
+                    <div class="text-xs" style="color:var(--gray-600);text-transform:uppercase;">ROI</div>
+                    <div style="font-weight:600;color:var(--gold-700);">1.8-2.3x</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="padding:16px;background:var(--navy-50);border-left:6px solid var(--navy-600);border-radius:var(--radius-md);">
+                <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:12px;">
+                  <div>
+                    <h4 style="color:var(--navy-700);margin:0;">Phase 2: Core Automation</h4>
+                    <div class="text-xs" style="color:var(--gray-600);margin-top:4px;">Months 6-12</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div style="font-size:.85rem;color:var(--gray-600);">Investment</div>
+                    <div style="font-weight:700;color:var(--navy-700);">$350k-$500k</div>
+                  </div>
+                </div>
+                <p class="text-sm" style="color:var(--gray-700);margin-bottom:8px;line-height:1.6;">Deploy ML demand forecasting, logistics optimisation, grower management AI. Assumes POS modernisation project underway in parallel.</p>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(10,22,40,.1);">
+                  <div>
+                    <div class="text-xs" style="color:var(--gray-600);text-transform:uppercase;">Cumulative EBITDA</div>
+                    <div style="font-weight:600;color:var(--navy-700);">$1.05M-$1.9M</div>
+                  </div>
+                  <div>
+                    <div class="text-xs" style="color:var(--gray-600);text-transform:uppercase;">3-Yr Total Investment</div>
+                    <div style="font-weight:600;color:var(--navy-700);">$550k-$800k</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="padding:16px;background:var(--green-50);border-left:6px solid var(--green-500);border-radius:var(--radius-md);">
+                <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:12px;">
+                  <div>
+                    <h4 style="color:var(--green-700);margin:0;">Phase 3: Advanced Intelligence</h4>
+                    <div class="text-xs" style="color:var(--gray-600);margin-top:4px;">Months 12-24</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div style="font-size:.85rem;color:var(--gray-600);">Investment</div>
+                    <div style="font-weight:700;color:var(--green-700);">$300k-$450k</div>
+                  </div>
+                </div>
+                <p class="text-sm" style="color:var(--gray-700);margin-bottom:8px;line-height:1.6;">Personalisation engine, predictive supply chain, CLV optimisation. Leverages Phase 1-2 foundations and improved POS data quality.</p>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(16,185,129,.2);">
+                  <div>
+                    <div class="text-xs" style="color:var(--gray-600);text-transform:uppercase;">Cumulative EBITDA</div>
+                    <div style="font-weight:600;color:var(--green-700);">$1.45M-$2.65M</div>
+                  </div>
+                  <div>
+                    <div class="text-xs" style="color:var(--gray-600);text-transform:uppercase;">3-Yr ROI</div>
+                    <div style="font-weight:600;color:var(--green-700);">2.1-2.8x</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:20px;padding:16px;background:var(--purple-50);border-radius:var(--radius-md);border-left:3px solid var(--purple-600);">
+              <div class="text-xs" style="color:var(--purple-600);text-transform:uppercase;font-weight:700;margin-bottom:8px;">Conservative Scenario</div>
+              <p class="text-sm" style="color:var(--gray-700);margin:0;line-height:1.7;"><strong>$1.7M EBITDA uplift</strong> | <strong>Base: $2.4M</strong> | <strong>Upside: $3.1M</strong></p>
+              <p class="text-sm" style="color:var(--gray-700);margin-top:8px;">AI transformation represents an additional <strong>15-25% value creation</strong> on top of operational improvements from store rollout and supply chain optimisation.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1582,9 +2254,35 @@ h4 { font-size: .95rem; font-weight: 600; color: var(--gray-700); }
             </div>
           </div>
 
+          <!-- AI Transformation Opportunity -->
+          <div class="ic-section">
+            <h3>3. AI Transformation Opportunity</h3>
+            <p style="font-size:.9rem;line-height:1.8;color:var(--gray-700);margin-bottom:16px;">
+              Beyond operational value creation from store rollout and supply chain improvements, Harris Farm Markets presents a compelling opportunity for AI-driven transformation. The business operates across five core functions (customer service, inventory management, supply chain, finance, and HR) where AI automation can deliver substantial EBITDA uplift. With 2.3M annual customer transactions and 200+ grower relationships, the company possesses high-value data assets to support advanced machine learning initiatives.
+            </p>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:12px;">
+              <div style="padding:16px;background:var(--navy-50);border-radius:var(--radius-md);border-left:3px solid #7c3aed;">
+                <h4 style="color:var(--navy-700);margin-bottom:6px;">Process Automation</h4>
+                <p class="text-sm" style="color:var(--gray-600);">Five automation initiatives identified with $1.68M-$3.1M annual EBITDA impact. Quick wins in customer service and finance automation deliver $700k-$1.2M within first 6 months.</p>
+              </div>
+              <div style="padding:16px;background:var(--navy-50);border-radius:var(--radius-md);border-left:3px solid #7c3aed;">
+                <h4 style="color:var(--navy-700);margin-bottom:6px;">Technology Readiness</h4>
+                <p class="text-sm" style="color:var(--gray-600);">6.4/10 readiness score. POS modernisation (planned in 100-day plan) unlocks Phase 2 &amp; 3 initiatives. Data governance and remediation required before advanced ML models.</p>
+              </div>
+              <div style="padding:16px;background:var(--navy-50);border-radius:var(--radius-md);border-left:3px solid #7c3aed;">
+                <h4 style="color:var(--navy-700);margin-bottom:6px;">Phased Roadmap</h4>
+                <p class="text-sm" style="color:var(--gray-600);">3-phase implementation over 24 months with $850k-$1.25M total investment. Phase 1 (0-6mo) delivers quick wins; Phase 2 (6-12mo) core automation; Phase 3 (12-24mo) advanced intelligence.</p>
+              </div>
+              <div style="padding:16px;background:var(--navy-50);border-radius:var(--radius-md);border-left:3px solid #7c3aed;">
+                <h4 style="color:var(--navy-700);margin-bottom:6px;">Data Advantage</h4>
+                <p class="text-sm" style="color:var(--gray-600);">2.3M customer transactions, 200+ grower data points, daily inventory data create sustainable competitive moat. Data quality improvements position for advanced personalization and predictive analytics.</p>
+              </div>
+            </div>
+          </div>
+
           <!-- Valuation -->
           <div class="ic-section">
-            <h3>3. Valuation Summary</h3>
+            <h3>4. Valuation Summary</h3>
             <div style="margin-top:12px;">
               <table class="data-table">
                 <thead><tr><th>Methodology</th><th>Low</th><th>Mid</th><th>High</th><th>Weight</th></tr></thead>
@@ -1610,7 +2308,7 @@ h4 { font-size: .95rem; font-weight: 600; color: var(--gray-700); }
 
           <!-- Go/No-Go -->
           <div class="ic-section">
-            <h3>4. Recommendation</h3>
+            <h3>5. Recommendation</h3>
             <div style="margin-top:12px;padding:24px;background:linear-gradient(135deg,#f0fdf4,#ecfdf5);border:2px solid var(--green-500);border-radius:var(--radius-md);">
               <div style="display:flex;align-items:center;gap:16px;">
                 <div style="width:60px;height:60px;background:var(--green-500);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:1.5rem;font-weight:700;flex-shrink:0;">GO</div>
@@ -1704,14 +2402,26 @@ function showPage(pageId) {
     'dashboard': 'Dashboard',
     'deals': 'Active Deals',
     'deal-overview': 'Harris Farm Markets',
+    'outside-in': 'Outside-In Analysis',
     'pipeline': 'Agent Pipeline',
     'agents': 'Agent Results',
     'risks': 'Risk Register',
     'value-creation': 'Value Creation',
+    'ai-transformation': 'AI Transformation',
     'ic-report': 'IC Report',
     'data-room': 'Data Room'
   };
   document.getElementById('breadcrumb-current').textContent = names[pageId] || pageId;
+}
+
+function switchTab(el, prefix) {
+  const parent = el.closest('.page');
+  parent.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  parent.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  const idx = Array.from(el.parentNode.children).indexOf(el) + 1;
+  const panel = document.getElementById(prefix + '-tab-' + idx);
+  if (panel) panel.classList.add('active');
 }
 
 // ══════════════════════════════════════════════════════════
@@ -1840,6 +2550,47 @@ const agentData = {
     ],
     risks: [
       { text: 'Governance structure requires formalisation for PE ownership', severity: 'AMBER' },
+    ]
+  },
+  outsideIn: {
+    title: 'Outside-In Research Agent',
+    icon: '&#128269;',
+    confidence: 0.82,
+    summary: 'Pre-data room public research confirms strong market positioning for Harris Farm Markets. Premium grocery segment growing at 6.2% pa with limited direct competition. Brand sentiment strongly positive across consumer review platforms. No material red flags identified in public domain.',
+    findings: [
+      { label: 'Market TAM', value: '$4.8B (AU premium grocery)' },
+      { label: 'Segment Growth', value: '6.2% pa (vs. 2.8% mass market)' },
+      { label: 'Competitive Position', value: 'Dominant in NSW premium fresh' },
+      { label: 'News Sentiment', value: '+8 positive / -1 negative (YTD)' },
+      { label: 'Google Reviews', value: '4.6/5.0 (3,847 reviews)' },
+      { label: 'Glassdoor Rating', value: '4.1/5.0 (82 reviews)' },
+      { label: 'Social Following', value: '185k Instagram, strong engagement' },
+      { label: 'Industry Awards', value: 'Best Premium Grocer 2022-2024' }
+    ],
+    risks: [
+      { text: 'Coles/Woolworths expanding premium ranges could intensify competition', severity: 'AMBER' },
+      { text: 'Limited public financial disclosure (private company)', severity: 'AMBER' }
+    ]
+  },
+  aiTransformation: {
+    title: 'AI Transformation Assessment Agent',
+    icon: '&#129302;',
+    confidence: 0.76,
+    summary: 'Comprehensive assessment identifies $4.2M-$7.8M EBITDA uplift through AI process automation across 5 business areas. Technology readiness at 6.4/10 is moderate but improving. Quick wins in customer service and finance automation can deliver $700k-$1.2M in first 6 months with minimal investment.',
+    findings: [
+      { label: 'Total AI Opportunity', value: '$4.2M-$7.8M EBITDA (3yr)' },
+      { label: 'Tech Readiness', value: '6.4/10 (moderate, improving)' },
+      { label: 'Quick Wins', value: '5 initiatives, $700k-$1.2M in 6 months' },
+      { label: 'Implementation Cost', value: '$850k-$1.25M total investment' },
+      { label: '3-Year ROI', value: '2.1-2.8x return on AI investment' },
+      { label: 'Data Maturity', value: '5.2/10 (needs 6-month remediation)' },
+      { label: 'Top Use Case', value: 'ML demand forecasting ($1.2M impact)' },
+      { label: 'Payback Period', value: 'Year 2 (conservative estimate)' }
+    ],
+    risks: [
+      { text: 'Legacy POS system limits real-time automation until replaced ($2.5M)', severity: 'AMBER' },
+      { text: 'Data quality requires 6-month remediation before advanced ML models', severity: 'AMBER' },
+      { text: 'Change management risk — family business culture may resist automation', severity: 'AMBER' }
     ]
   }
 };

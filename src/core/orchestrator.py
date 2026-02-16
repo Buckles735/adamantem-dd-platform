@@ -15,10 +15,12 @@ class DDOrchestrator:
     """Orchestrates the due-diligence agent pipeline.
 
     Phases:
+        0. Outside-In Analysis (sequential, pre-VDR)
         1. Ingestion (sequential)
         2. Classification (sequential)
         3. Domain agents (parallel)
-        4. Value Creation (sequential)
+        4a. AI Transformation Assessment (sequential)
+        4b. Value Creation (sequential, consumes AI Transformation output)
         5. Deal-Breaker Detection (sequential)
         6. IC Summary (sequential)
     """
@@ -32,10 +34,35 @@ class DDOrchestrator:
         """Register an agent for pipeline execution."""
         self.agents[name] = agent
 
-    async def run_pipeline(self, vdr_path: str) -> dict:
+    async def run_pipeline(
+        self,
+        vdr_path: str,
+        company_name: str = "",
+        sector: str = "",
+        region: str = "Australia",
+    ) -> dict:
         """Execute the full DD pipeline end-to-end."""
         pipeline_start = time.time()
         self.audit.log_pipeline_start(vdr_path)
+
+        # ── Phase 0: Outside-In Analysis (pre-VDR) ──
+        if "outside_in" in self.agents:
+            print("\n[Phase 0] Running outside-in analysis (pre-VDR)...")
+            outside_in_result = await self._run_agent(
+                "outside_in",
+                {
+                    "company_name": company_name,
+                    "sector": sector,
+                    "region": region,
+                },
+            )
+            self.results["outside_in"] = outside_in_result
+            flags = len(outside_in_result.risk_flags)
+            print(
+                f"  Outside-in complete "
+                f"(confidence: {outside_in_result.confidence_score:.2f}, "
+                f"flags: {flags})"
+            )
 
         # ── Phase 1: Ingestion ──
         print("\n[Phase 1] Running ingestion...")
@@ -79,8 +106,27 @@ class DDOrchestrator:
                     f"flags: {len(result.risk_flags)})"
                 )
 
-        # ── Phase 4: Value Creation ──
-        print("\n[Phase 4] Running value-creation analysis...")
+        # ── Phase 4a: AI Transformation Assessment ──
+        if "ai_transformation" in self.agents:
+            print("\n[Phase 4a] Running AI transformation assessment...")
+            ai_result = await self._run_agent(
+                "ai_transformation",
+                {
+                    "documents": ingestion_result.findings.get("documents", []),
+                    "prior_outputs": {
+                        k: v.findings for k, v in self.results.items()
+                    },
+                },
+            )
+            self.results["ai_transformation"] = ai_result
+            print(
+                f"  AI opportunity: "
+                f"confidence={ai_result.confidence_score:.2f}, "
+                f"flags={len(ai_result.risk_flags)}"
+            )
+
+        # ── Phase 4b: Value Creation ──
+        print("\n[Phase 4b] Running value-creation analysis...")
         vc_result = await self._run_agent(
             "value_creation",
             {"prior_outputs": {k: v.findings for k, v in self.results.items()}},

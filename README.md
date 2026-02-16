@@ -1,6 +1,6 @@
 # Adamantem Capital — Agentic Due Diligence System
 
-AI-powered due diligence automation for private equity. 18 specialist agents analyse your virtual data room in parallel, producing investment-committee-ready recommendations in minutes.
+AI-powered due diligence automation for private equity. 14 specialist agents analyse targets from outside-in public research through data-room deep-dives to AI transformation assessment, producing investment-committee-ready recommendations in minutes.
 
 ---
 
@@ -34,7 +34,10 @@ pip install -r requirements.txt
 # Set your API key
 export ANTHROPIC_API_KEY="sk-ant-..."
 
-# Run the pipeline
+# Run the full pipeline (with outside-in + AI transformation)
+python src/run.py --vdr ./data/sample_vdr --company "Harris Farm Markets" --sector "Fresh Food Retail" --region "Australia"
+
+# Run without outside-in (VDR-only analysis)
 python src/run.py --vdr ./data/sample_vdr
 ```
 
@@ -69,18 +72,20 @@ adamantem-dd-platform/
 │   │   └── rag.py                # RAG retrieval layer
 │   ├── agents/
 │   │   ├── __init__.py
-│   │   ├── ingestion.py          # Data room ingestion
-│   │   ├── classification.py     # Document classification
-│   │   ├── financial.py          # Financial analysis
-│   │   ├── commercial.py         # Commercial analysis
-│   │   ├── technology.py         # Technology diligence
-│   │   ├── operations.py         # Operations diligence
-│   │   ├── legal.py              # Legal diligence
-│   │   ├── hr.py                 # HR & leadership
-│   │   ├── esg.py                # ESG diligence
-│   │   ├── value_creation.py     # Value-creation synthesis
-│   │   ├── deal_breaker.py       # Deal-breaker detection
-│   │   └── ic_summary.py         # IC report generation
+│   │   ├── outside_in.py         # Phase 0: Pre-VDR public research
+│   │   ├── ingestion.py          # Phase 1: Data room ingestion
+│   │   ├── classification.py     # Phase 2: Document classification
+│   │   ├── financial.py          # Phase 3: Financial analysis
+│   │   ├── commercial.py         # Phase 3: Commercial analysis
+│   │   ├── technology.py         # Phase 3: Technology diligence
+│   │   ├── operations.py         # Phase 3: Operations diligence
+│   │   ├── legal.py              # Phase 3: Legal diligence
+│   │   ├── hr.py                 # Phase 3: HR & leadership
+│   │   ├── esg.py                # Phase 3: ESG diligence
+│   │   ├── ai_transformation.py  # Phase 4a: AI opportunity assessment
+│   │   ├── value_creation.py     # Phase 4b: Value-creation synthesis
+│   │   ├── deal_breaker.py       # Phase 5: Deal-breaker detection
+│   │   └── ic_summary.py         # Phase 6: IC report generation
 │   ├── ingestion/
 │   │   ├── __init__.py
 │   │   ├── parsers.py            # Multi-format parsers
@@ -91,6 +96,7 @@ adamantem-dd-platform/
 │   │   ├── audit.py              # Audit logging
 │   │   └── confidence.py         # Confidence scoring
 │   └── prompts/
+│       ├── outside_in.txt        # Outside-in analysis prompt
 │       ├── financial.txt
 │       ├── commercial.txt
 │       ├── technology.txt
@@ -98,6 +104,7 @@ adamantem-dd-platform/
 │       ├── legal.txt
 │       ├── hr.txt
 │       ├── esg.txt
+│       ├── ai_transformation.txt # AI transformation prompt
 │       ├── value_creation.txt
 │       ├── deal_breaker.txt
 │       └── ic_summary.txt
@@ -184,12 +191,14 @@ cp .env.example .env
 ### Pipeline Phases
 
 ```
-Phase 1 (Sequential)  → Ingestion Agent: Parse all VDR documents
-Phase 2 (Sequential)  → Classification Agent: Tag documents by domain
-Phase 3 (Parallel)    → 7 Domain Agents: Financial, Commercial, Tech, Ops, Legal, HR, ESG
-Phase 4 (Sequential)  → Value-Creation Agent: Identify and size opportunities
-Phase 5 (Sequential)  → Deal-Breaker Agent: Aggregate and assess all risks
-Phase 6 (Sequential)  → IC Summary Agent: Generate final recommendation
+Phase 0  (Sequential)  → Outside-In Agent: Public research before VDR access
+Phase 1  (Sequential)  → Ingestion Agent: Parse all VDR documents
+Phase 2  (Sequential)  → Classification Agent: Tag documents by domain
+Phase 3  (Parallel)    → 7 Domain Agents: Financial, Commercial, Tech, Ops, Legal, HR, ESG
+Phase 4a (Sequential)  → AI Transformation Agent: Assess post-acquisition AI/automation opportunity
+Phase 4b (Sequential)  → Value-Creation Agent: Identify and size opportunities (incl. AI uplift)
+Phase 5  (Sequential)  → Deal-Breaker Agent: Aggregate and assess all risks
+Phase 6  (Sequential)  → IC Summary Agent: Generate final recommendation with AI business case
 ```
 
 ### Technology Stack
@@ -213,11 +222,17 @@ pytest tests/ -v
 # Run a single agent
 python src/run.py --agent financial --vdr ./data/sample_vdr
 
-# Run with verbose logging
-python src/run.py --vdr ./data/sample_vdr --verbose
+# Run outside-in only (no VDR needed — uses public data)
+python src/run.py --agent outside_in --vdr . --company "Harris Farm Markets" --sector "Fresh Food Retail"
 
-# Generate IC report only (using cached agent outputs)
-python src/run.py --ic-only --deal harris-farm
+# Run AI transformation assessment only
+python src/run.py --agent ai_transformation --vdr ./data/sample_vdr
+
+# Run with verbose logging
+python src/run.py --vdr ./data/sample_vdr --verbose --company "Harris Farm Markets"
+
+# Generate IC report only (abbreviated pipeline)
+python src/run.py --ic-only --vdr ./data/sample_vdr
 ```
 
 ---
